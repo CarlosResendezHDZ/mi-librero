@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { Camera } from 'lucide-react';
+import CamaraObjeto from './CamaraObjeto.jsx';
 
 export default function Publicar({ onPublish }) {
-    const [form, setForm] = useState({ tipo: 'Perdido', nombre: '', categoria: '', descripcion: '', fecha: new Date().toISOString().slice(0, 10), lugar: '', imagen: '' });
+  const [form, setForm] = useState({ tipo: 'Perdido', nombre: '', categoria: '', descripcion: '', fecha: new Date().toISOString().slice(0, 10), lugar: '', imagen: '' });
 
   const [error, setError] = useState('');
   const [guardando, setGuardando] = useState(false);
@@ -29,36 +30,36 @@ export default function Publicar({ onPublish }) {
     reader.readAsDataURL(file);
   }
 
- 
-async function submit(e) {
-  e.preventDefault();
 
-  if (guardando) return;
+  async function submit(e) {
+    e.preventDefault();
 
-  if (
-    !form.nombre.trim() ||
-    !form.categoria.trim() ||
-    !form.lugar.trim()
-  ) {
-    setError('Completa los campos obligatorios.');
-    return;
+    if (guardando) return;
+
+    if (
+      !form.nombre.trim() ||
+      !form.categoria.trim() ||
+      !form.lugar.trim()
+    ) {
+      setError('Completa los campos obligatorios.');
+      return;
+    }
+
+    setError('');
+    setGuardando(true);
+
+    try {
+      await onPublish(form);
+    } catch (error) {
+      console.error('Error al publicar:', error);
+
+      setError(
+        'No se pudo guardar en PocketBase. Verifica tu conexión e inténtalo nuevamente.'
+      );
+    } finally {
+      setGuardando(false);
+    }
   }
-
-  setError('');
-  setGuardando(true);
-
-  try {
-    await onPublish(form);
-  } catch (error) {
-    console.error('Error al publicar:', error);
-
-    setError(
-      'No se pudo guardar en PocketBase. Verifica tu conexión e inténtalo nuevamente.'
-    );
-  } finally {
-    setGuardando(false);
-  }
-}
 
 
   return (
@@ -79,6 +80,20 @@ async function submit(e) {
           Encontrados
         </button>
       </div>
+
+      <CamaraObjeto
+        fotoActual={Boolean(form.imagen)}
+        onCapture={imagen => {
+          set('imagen', imagen);
+          setError('');
+        }}
+        onRemove={() => {
+          set('imagen', '');
+          setError('');
+        }}
+      />
+
+
       <label className="photo-upload">
         <input type="file" accept="image/*" onChange={photo} />
         {form.imagen ? <img src={form.imagen} alt="Vista previa" /> : <><Camera size={30} /><span>Agregar foto (opcional)</span></>}
@@ -143,10 +158,10 @@ async function submit(e) {
         {guardando ? 'Publicando...' : 'Publicar objeto'}
       </button>
       <p className="help">
-  Tu publicación se guardará en PocketBase y
-  estará disponible para otros usuarios.
-  Necesitas conexión para publicar.
-</p>
+        Tu publicación se guardará en PocketBase y
+        estará disponible para otros usuarios.
+        Necesitas conexión para publicar.
+      </p>
     </form>
   );
 }
