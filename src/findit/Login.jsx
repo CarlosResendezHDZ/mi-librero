@@ -180,7 +180,7 @@ export default function Login({ onAuthenticated, user }) {
               onClick={accesoFirebase}
               disabled={cargando}
             >
-              Continuar con Google (visitante)
+              Explorar con Google (visitante)
             </button>
             <p style={{
               textAlign: 'center',
