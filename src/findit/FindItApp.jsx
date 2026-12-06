@@ -81,7 +81,7 @@ function App() {
       console.error('Error al consultar PocketBase:', error);
 
       setAvisoAPI(
-        'No se pudo conectar con PocketBase. Se muestran los datos guardados.'
+        'No se Pudo Conectar con PocketBase. Se Muestran los Datos Guardados.'
       );
     }
 
