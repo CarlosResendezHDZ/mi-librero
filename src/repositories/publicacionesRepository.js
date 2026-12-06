@@ -24,7 +24,9 @@ export function aPublicacion(registro) {
     lugar: registro.lugar || '',
     autor: registro.autor || '',
     usuario: registro.usuario || '',
+    finalizada: registro.finalizada === true,
     imagen,
+
   };
 }
 
@@ -33,7 +35,15 @@ export function aPublicacion(registro) {
  */
 
 export async function listarPublicaciones({ signal } = {}) {
-  const url = `${API.base}${API.lista}?page=1&perPage=30&sort=-created`;
+
+  const parametros = new URLSearchParams({
+    page: '1',
+    perPage: '30',
+    sort: '-created',
+    filter: 'finalizada = false'
+  });
+
+  const url = `${API.base}${API.lista}?${parametros.toString()}`;
 
   let respuesta;
 
@@ -51,13 +61,21 @@ export async function listarPublicaciones({ signal } = {}) {
 
     if (guardadas.length > 0) {
       console.info('FindIt: publicaciones recuperadas de IndexedDB');
-      return guardadas;
+
+      return guardadas.filter(
+        (publicacion) => publicacion.finalizada !== true
+      );
+
     }
 
     throw error;
   }
 
-  const publicaciones = (respuesta.items || []).map(aPublicacion);
+
+  const publicaciones = (respuesta.items || [])
+    .map(aPublicacion)
+    .filter((publicacion) => !publicacion.finalizada);
+
 
   // 3. Guardar una copia actualizada en IndexedDB.
   try {
