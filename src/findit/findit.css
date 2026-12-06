@@ -883,3 +883,10 @@
     transition: none !important;
   }
 }
+
+/* Navegacion tactil inferior */
+.bottom-nav a {
+  min-height: 44px;
+  justify-content: center;
+  border-radius: 10px;
+}
