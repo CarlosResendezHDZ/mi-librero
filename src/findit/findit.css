@@ -872,3 +872,14 @@
   overflow-wrap: anywhere;
   word-break: normal;
 }
+
+/* Accesibilidad: movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .searchbar,
+  .searchbar button,
+  .chips .chip,
+  .item-title {
+    animation: none !important;
+    transition: none !important;
+  }
+}
