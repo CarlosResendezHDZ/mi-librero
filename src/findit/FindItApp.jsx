@@ -81,7 +81,7 @@ function App() {
       console.error('Error al consultar PocketBase:', error);
 
       setAvisoAPI(
-        'No se Pudo Conectar con PocketBase. Se Muestran los Datos Guardados.'
+        'No se pudo conectar con PocketBase. Se muestran los datos guardados.'
       );
     }
 
@@ -284,13 +284,13 @@ function App() {
       );
 
       setNotificacion(
-        '¡Publicación eliminada correctamente!'
+        '¡Publicación Eliminada Correctamente!'
       );
     } catch (error) {
       console.error('Error al eliminar:', error);
 
       setNotificacion(
-        'No se pudo eliminar la publicación. Inténtalo nuevamente.'
+        'No se pudo Eliminar la Publicación. Inténtalo Nuevamente.'
       );
     }
   };
