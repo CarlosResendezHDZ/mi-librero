@@ -513,7 +513,7 @@ function App() {
                       Encuentra lo que importa.
                     </h1>
                     <p>
-                      Publica y descubre objetos perdidos o encontrados. Prueba PR 09/11/26
+                      Publica y descubre objetos perdidos o encontrados.
                     </p>
                   </div>
                   <span className="welcome-icon">
