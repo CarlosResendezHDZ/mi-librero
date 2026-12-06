@@ -857,3 +857,11 @@
   outline: 2px solid #1d4ed8;
   outline-offset: 3px;
 }
+
+/* Mejora tactil de filtros */
+.chips .chip {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
