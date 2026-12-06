@@ -865,3 +865,10 @@
   align-items: center;
   justify-content: center;
 }
+
+/* Ajuste de nombres largos */
+.item-title,
+.detail h1 {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
