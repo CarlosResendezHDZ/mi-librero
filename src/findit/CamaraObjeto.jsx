@@ -109,13 +109,17 @@ export default function CamaraObjeto({ onCapture, fotoActual, onRemove }) {
 
 
 
-            <button
-                type="button"
-                className="camera-remove-btn"
-                onClick={onRemove}
-            >
-                Quitar fotografía
-            </button>
+
+            {!abierta && fotoActual && (
+                <button
+                    type="button"
+                    className="camera-remove-btn"
+                    onClick={onRemove}
+                >
+                    Quitar fotografía
+                </button>
+            )}
+
 
 
 
@@ -145,7 +149,7 @@ export default function CamaraObjeto({ onCapture, fotoActual, onRemove }) {
                             className="secondary"
                             onClick={() => setAbierta(false)}
                         >
-                            
+
                             Cancelar
                         </button>
                     </div>

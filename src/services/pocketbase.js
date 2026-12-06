@@ -27,7 +27,7 @@ if (typeof window !== 'undefined' && usaNgrok) {
 }
 
 // Crear la conexion con PocketBase.
-const pb = new PocketBase(pocketbaseURL);
+export const pb = new PocketBase(pocketbaseURL);
 
 // Agregar el encabezado necesario para las solicitudes HTTP de ngrok.
 pb.beforeSend = (url, options) => {

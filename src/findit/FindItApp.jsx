@@ -30,7 +30,9 @@ import {
 } from '../db/local.js';
 import { iniciarSincronizacionPendientes } from '../services/sincronizarPendientes.js';
 import ImagenPublicacion from './ImagenPublicacion.jsx';
-
+import SolicitudObjeto from './SolicitudObjeto.jsx';
+import MisSolicitudes from './MisSolicitudes.jsx';
+import ResumenSolicitudes from './ResumenSolicitudes.jsx';
 
 
 
@@ -530,6 +532,7 @@ function App() {
                     Filtros
                   </Link>
                 </div>
+                <ResumenSolicitudes />
                 <SectionTitle
                   title="Publicaciones recientes"
                   subtitle={`${visible.length} resultados`}
@@ -652,6 +655,15 @@ function App() {
                 ) : (
                   <RequireLogin />
                 )}
+              </Frame>
+            }
+          />
+
+          <Route
+            path="/solicitudes"
+            element={
+              <Frame title="Mis solicitudes" online={online} back>
+                <MisSolicitudes />
               </Frame>
             }
           />
@@ -1021,12 +1033,16 @@ function Detail({ items, favs, toggleFav }) {
 
         <hr />
 
+
         <h3>Publicado por</h3>
 
         <div className="author">
           <UserRound />
           {i.autor}
         </div>
+
+        <SolicitudObjeto publicacion={i} />
+
       </div>
     </article>
   );

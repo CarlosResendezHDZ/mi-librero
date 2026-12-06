@@ -213,3 +213,635 @@
   background: #ffe1e5;
   transform: translateY(-1px);
 }
+
+/* Solicitudes de recuperación */
+.solicitud-panel {
+  margin-top: 24px;
+}
+
+.solicitud-boton {
+  display: block;
+  width: 100%;
+  background: #4269e8;
+  color: #fff;
+  border: 0;
+  border-radius: 12px;
+  padding: 15px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.solicitud-boton:hover {
+  background: #3155c9;
+}
+
+.solicitud-boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.solicitud-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.solicitud-form textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #d8deeb;
+  border-radius: 12px;
+  resize: vertical;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.solicitud-cancelar {
+  width: 100%;
+  padding: 13px;
+  background: #f2f4f8;
+  color: #48546b;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+.solicitud-exito {
+  margin-top: 20px;
+  padding: 16px;
+  background: #e9f7ef;
+  color: #176a42;
+  border-radius: 12px;
+}
+
+.solicitud-error {
+  color: #c62828;
+  margin-top: 12px;
+}
+
+.solicitud-galeria {
+  position: relative;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px;
+  margin-top: 12px;
+  background: #eef2ff;
+  color: #4269e8;
+  border: 1px solid #d8e2ff;
+  border-radius: 12px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.solicitud-galeria:hover {
+  background: #e2eaff;
+}
+
+.solicitud-galeria input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.solicitud-galeria:focus-within {
+  outline: 2px solid #4269e8;
+  outline-offset: 3px;
+}
+
+
+/* Corrección responsive de evidencia fotográfica */
+
+.solicitud-panel,
+.solicitud-form,
+.solicitud-evidencia {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.solicitud-panel .solicitud-foto-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 300px;
+  padding: 12px;
+  margin: 14px 0;
+  overflow: hidden;
+  background: #f1f4f9;
+  border: 1px solid #e1e7f0;
+  border-radius: 14px;
+  box-sizing: border-box;
+}
+
+.solicitud-panel .solicitud-foto-preview img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  max-height: 274px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.solicitud-panel .solicitud-evidencia > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .solicitud-panel .solicitud-foto-preview {
+    max-height: 240px;
+    padding: 8px;
+  }
+
+  .solicitud-panel .solicitud-foto-preview img {
+    max-height: 222px;
+  }
+}
+
+/* Bandeja de solicitudes */
+
+.solicitudes-page {
+  max-width: 760px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.solicitudes-page h2 {
+  margin: 0 0 8px;
+  font-size: 25px;
+}
+
+.solicitudes-subtitulo {
+  color: #778399;
+  margin-bottom: 24px;
+}
+
+.solicitudes-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.solicitudes-tabs button {
+  flex: 1;
+  padding: 13px;
+  border: 1px solid #dce3ee;
+  border-radius: 12px;
+  background: white;
+  color: #526078;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.solicitudes-tabs button.activo {
+  background: #4269e8;
+  border-color: #4269e8;
+  color: white;
+}
+
+.solicitud-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: white;
+  border: 1px solid #e6eaf2;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+
+.solicitud-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.estado-solicitud {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #fff3d9;
+  color: #9b640d;
+  text-transform: capitalize;
+}
+
+.solicitud-card p {
+  color: #536077;
+  line-height: 1.6;
+}
+
+.solicitud-card small {
+  color: #94a0b2;
+}
+
+.solicitud-adjunto {
+  font-size: 13px;
+  color: #4269e8;
+}
+
+.solicitud-ver-objeto {
+  color: #4269e8;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.solicitudes-vacio {
+  padding: 50px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 16px;
+  color: #8995a8;
+}
+
+@media (max-width: 600px) {
+  .solicitudes-page {
+    margin: 12px auto;
+    padding: 12px;
+  }
+}
+
+.solicitud-evidencia-privada {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.solicitud-foto-protegida {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  background: #f1f4f9;
+  border-radius: 12px;
+}
+
+.solicitud-ver-evidencia {
+  width: 100%;
+  padding: 13px;
+  border-radius: 12px;
+  border: 1px solid #d8e2ff;
+  background: #eef2ff;
+  color: #4269e8;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.solicitud-ver-evidencia:hover {
+  background: #e0e9ff;
+}
+
+.solicitud-ver-evidencia:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.solicitud-acciones {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.solicitud-acciones button {
+  flex: 1;
+  min-width: 0;
+  padding: 13px;
+  border: 0;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.solicitud-aceptar {
+  background: #4269e8;
+  color: white;
+}
+
+.solicitud-rechazar {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+.solicitud-acciones button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.estado-aceptada {
+  background: #e7f7ee;
+  color: #16804c;
+}
+
+.estado-rechazada {
+  background: #fff0f0;
+  color: #c62828;
+}
+
+@media (max-width: 480px) {
+  .solicitud-acciones {
+    flex-direction: column;
+  }
+}
+
+
+.confirmacion-entrega {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  margin-top: 14px;
+  background: #f3f6ff;
+  border-radius: 14px;
+}
+
+.confirmacion-entrega h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.confirmacion-entrega p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.confirmacion-entrega button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.confirmacion-finalizada {
+  padding: 16px;
+  margin-top: 14px;
+  border: 1px solid #bce8d0;
+  border-radius: 12px;
+  background: #e7f7ee;
+  color: #16804c;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.estado-entregada {
+  background: #e7f7ee;
+  color: #16804c;
+}
+
+/* Resumen de solicitudes en Inicio */
+
+.inicio-solicitudes {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 24px 0 30px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e5eaf3;
+  border-radius: 18px;
+}
+
+.inicio-solicitudes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.inicio-solicitudes-header h2 {
+  margin: 0 0 5px;
+  font-size: 20px;
+  color: #1d2939;
+}
+
+.inicio-solicitudes-header p,
+.inicio-solicitud-item p {
+  margin: 0;
+  color: #7d8aa0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.inicio-solicitudes-link {
+  color: #4269e8;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.inicio-solicitudes-contadores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.inicio-solicitudes-contadores a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px;
+  background: #f3f6ff;
+  border: 1px solid #e2e9ff;
+  border-radius: 12px;
+  text-decoration: none;
+  color: #4269e8;
+}
+
+.inicio-solicitudes-contadores strong {
+  font-size: 23px;
+}
+
+.inicio-solicitudes-contadores span {
+  font-size: 13px;
+}
+
+.inicio-solicitudes-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.inicio-solicitud-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  border: 1px solid #edf0f5;
+  border-radius: 12px;
+}
+
+.inicio-solicitud-item > div {
+  min-width: 0;
+}
+
+.inicio-solicitud-item p {
+  margin-top: 5px;
+  overflow-wrap: anywhere;
+}
+
+.resumen-solicitud-estado {
+  flex-shrink: 0;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+@media (max-width: 600px) {
+  .inicio-solicitudes {
+    padding: 16px;
+  }
+
+  .inicio-solicitudes-header {
+    align-items: flex-start;
+  }
+
+  .inicio-solicitud-item {
+    flex-direction: column;
+  }
+}
+
+/* Coordinación de entrega */
+
+.coordinar-entrega {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-top: 16px;
+  padding: 18px;
+  background: #f4f6ff;
+  border: 1px solid #e5eafa;
+  border-radius: 14px;
+}
+
+.coordinar-entrega h3 {
+  margin: 0 0 14px;
+  font-size: 17px;
+  color: #202b40;
+}
+
+.coordinar-detalles {
+  padding: 14px;
+  background: white;
+  border-radius: 12px;
+  overflow-wrap: anywhere;
+}
+
+.coordinar-detalles p {
+  margin: 7px 0;
+  line-height: 1.6;
+  font-size: 14px;
+  color: #536178;
+}
+
+.coordinar-entrega form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.coordinar-entrega form label {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #344054;
+}
+
+.coordinar-entrega input,
+.coordinar-entrega textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px;
+  background: white;
+  border: 1px solid #d9e0ed;
+  border-radius: 10px;
+  font: inherit;
+  color: #263449;
+}
+
+.coordinar-entrega button {
+  display: block;
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border-radius: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.coordinar-aceptar {
+  background: #4269e8;
+  border: 1px solid #4269e8;
+  color: white;
+}
+
+.coordinar-cambiar {
+  background: #fff;
+  border: 1px solid #d9e2f5;
+  color: #4269e8;
+}
+
+.coordinar-acordado {
+  padding: 12px;
+  background: #e7f7ee;
+  color: #16804c;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+.coordinar-error {
+  color: #c62828;
+  font-size: 13px;
+}
+
+.coordinar-entrega button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Filtros de estado de solicitudes */
+
+.solicitudes-tabs.solicitudes-tabs-estado {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+.solicitudes-tabs-estado button {
+    min-width: 0;
+}
+
+@media (max-width: 520px) {
+    .solicitudes-tabs.solicitudes-tabs-estado {
+        grid-template-columns: 1fr;
+    }
+}
