@@ -513,7 +513,7 @@ function App() {
                       Encuentra lo que importa.
                     </h1>
                     <p>
-                      Publica y descubre objetos perdidos o encontrados.
+                      Publica objetos perdidos o encontrados y coordina su devolucion con la comunidad.
                     </p>
                   </div>
                   <span className="welcome-icon">
