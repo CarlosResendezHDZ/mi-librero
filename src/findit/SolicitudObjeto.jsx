@@ -100,7 +100,7 @@ export default function SolicitudObjeto({ publicacion }) {
   if (!usuario) {
     return (
       <div className="solicitud-panel">
-        <p>Inicia sesión con PocketBase para enviar una solicitud.</p>
+        <p>Para solicitar una devolución necesitas una cuenta registrada en FindIt. El acceso con Google es solo para visitantes.</p>
         <Link to="/login">Iniciar sesión</Link>
       </div>
     );

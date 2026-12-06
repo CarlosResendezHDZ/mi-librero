@@ -633,7 +633,7 @@ function App() {
             path="/publicar"
             element={
               <Frame title="Publicar objeto" online={online} back>
-                {user ? (
+                {user && user.authProvider !== 'firebase' && obtenerUsuarioActual() ? (
                   <Suspense
                     fallback={
                       <div
@@ -663,7 +663,7 @@ function App() {
             path="/solicitudes"
             element={
               <Frame title="Mis solicitudes" online={online} back>
-                <MisSolicitudes />
+                {user && user.authProvider !== 'firebase' && obtenerUsuarioActual() ? <MisSolicitudes /> : <RequireLogin />}
               </Frame>
             }
           />
@@ -1087,10 +1087,10 @@ function RequireLogin() {
     <div className="empty">
       <UserRound size={34} />
       <h3>
-        Inicia sesión para continuar en FindIt
+        Crea una cuenta para utilizar todas las funciones
       </h3>
       <Link className="primary link-button" to="/login">
-        Ir a login
+        Iniciar sesión o registrarme
       </Link>
     </div>
   );
