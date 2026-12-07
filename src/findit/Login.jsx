@@ -67,7 +67,7 @@ export default function Login({ onAuthenticated, user }) {
 
         <p>
           Conecta con tu comunidad para Recuperar
-          o devolver objetos.
+          o Devolver objetos.
         </p>
 
         <div className="login-art">

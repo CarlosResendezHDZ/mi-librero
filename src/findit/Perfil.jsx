@@ -35,13 +35,13 @@ export default function Perfil({ user, online, onLogout }) {
 
         <Link to="/mis-publicaciones?tab=favoritos">
           <Heart />
-          Mis favoritos
+          Mis Favoritos
           <span>›</span>
         </Link>
 
         <div>
           <WifiOff />
-          Modo sin conexión
+          Modo sin Conexión
           <span>{online ? 'Con conexión' : 'Sin conexión'}</span>
         </div>
 
