@@ -1,94 +1,102 @@
-# FindIt — Objetos perdidos y encontrados
+# FindIt - Objetos perdidos y encontrados
 
-## Descripción del proyecto
+## Descripcion del proyecto
 
-FindIt es una aplicación web progresiva (PWA) desarrollada para facilitar la publicación y búsqueda de objetos perdidos y encontrados dentro de una comunidad.
+FindIt es una Aplicacion Web Progresiva (PWA) que permite a una comunidad publicar, buscar y recuperar objetos perdidos y encontrados.
 
-La aplicación permite consultar publicaciones, buscar objetos, aplicar filtros y guardar favoritos. Su diseño está adaptado para celulares y computadoras.
+La aplicacion incluye autenticacion, gestion de publicaciones, fotografias, funcionamiento sin conexion y un proceso de reclamacion y devolucion de objetos.
 
-## Tecnologías utilizadas
+## Funcionalidades principales
 
-- React y Vite
-- React Router
-- CSS y Lucide React
-- vite-plugin-pwa y Workbox
-- Firebase Hosting
-- GitHub Actions
+- Registro e inicio de sesion mediante correo y contrasena.
+- Acceso con Google para visitantes, con permisos de consulta.
+- Publicacion de objetos perdidos y encontrados.
+- Busqueda y filtros de publicaciones.
+- Consulta de detalles e imagenes.
+- Gestion de publicaciones y favoritos.
+- Captura de fotografias mediante la camara.
+- Solicitudes de reclamacion de objetos encontrados.
+- Aceptacion y coordinacion de devoluciones.
+- Confirmacion de entrega por ambas personas.
+- Cierre del proceso y archivado de objetos entregados.
+- Almacenamiento local mediante IndexedDB.
+- Consulta de informacion guardada sin internet.
+- Registro de publicaciones pendientes y sincronizacion al reconectar.
+- Instalacion de FindIt como aplicacion PWA.
 
-## Funcionalidades
+## Tecnologias utilizadas
 
-- Inicio de sesión de demostración.
-- Publicación de objetos perdidos y encontrados.
-- Búsqueda por nombre, categoría y lugar.
-- Filtros por tipo, fecha, categoría y ubicación.
-- Consulta de detalles de publicaciones.
-- Favoritos y administración de publicaciones.
-- Detección del estado de conexión.
-- Instalación como aplicación PWA.
-- Carga de recursos esenciales sin conexión.
+| Tecnologia | Funcion |
+| --- | --- |
+| React | Interfaz de usuario |
+| Vite | Desarrollo y compilacion |
+| React Router | Navegacion entre vistas |
+| CSS | Estilos y diseno adaptable |
+| PocketBase | API, usuarios y publicaciones |
+| Firebase Authentication | Acceso con Google |
+| Firebase Hosting | Publicacion de la PWA |
+| Cloud Firestore | Informacion de entregas archivadas |
+| IndexedDB | Almacenamiento local y operaciones pendientes |
+| Workbox y vite-plugin-pwa | Cache y Service Worker |
+| GitHub Actions | Automatizacion de procesos |
+| Git y GitHub | Control de versiones y colaboracion |
 
-Los datos de las publicaciones se guardan actualmente mediante localStorage en cada navegador. Todavía no existe una base de datos compartida ni autenticación real.
+## Estructura del proyecto
 
+- `src/`: codigo principal de React.
+- `src/findit/`: vistas y componentes de FindIt.
+- `src/services/`: integracion con servicios y API.
+- `src/db/`: almacenamiento y operaciones locales.
+- `public/`: archivos publicos y recursos de la PWA.
+- `docs/`: documentacion y planes de pruebas.
+- `archivador/`: recursos del proceso de archivado.
+- `.github/workflows/`: automatizaciones de GitHub Actions.
+- `firebase.json`: configuracion de Firebase Hosting.
+- `vite.config.js`: configuracion de Vite y PWA.
 
-## Tabla de definición del App Shell
+## Funcionamiento sin conexion
 
-| Área | Elemento de FindIt | Implementación | Sin conexión | Semana |
-|---|---|---|---|---|
-| Pre-shell | Pantalla inicial con logo FindIt y animación | index.html | Puede mostrarse desde caché | 1 |
-| Encabezado | Marca FindIt, título e indicador de conexión | Frame en FindItApp.jsx | Permanece visible e indica falta de conexión | 1 |
-| Navegación | Inicio, Buscar, Publicar, Guardados y Perfil | Frame / bottom-nav | Permite acceder a vistas disponibles | 1 |
-| Contenido (rutas) | Publicaciones, búsqueda, formularios y detalles | React Router / Routes | Muestra publicaciones guardadas localmente | 1 |
-| Indicador de red | Estados En línea y Sin conexión | Frame / online | Muestra el aviso de desconexión | 1 |
-| Estados de carga | Skeletons animados y carga de pantallas | ItemsSkeleton / Suspense | Conserva la información disponible | 1 |
-| Errores y 404 | Recuperación de errores y página no encontrada | ViewErrorBoundary.jsx / NoEncontrado.jsx | Evita que una falla deje la pantalla en blanco | 1 |
-| Feedback global | Alertas de API y notificaciones de acciones | api-alert / findit-toast | Muestra advertencias y confirmaciones locales | 1 |
-| Acción global | Acceso rápido para publicar objetos | Frame / Publicar.jsx | Permite crear publicaciones locales | 1 |
+FindIt utiliza IndexedDB para conservar publicaciones e imagenes disponibles localmente.
 
+Cuando no existe conexion, permite consultar informacion previamente almacenada y preparar publicaciones pendientes. Al recuperar la conexion, estas operaciones pueden sincronizarse con PocketBase.
 
+El Service Worker permite almacenar los recursos esenciales para el funcionamiento de la PWA.
 
-## Wireframe
+## Reclamacion y entrega de objetos
 
-![Wireframe de FindIt](docs/wireframe-findit.png)
-El diseño principal de FindIt está organizado en tres áreas:
+El proceso contempla la solicitud de devolucion, aceptacion, coordinacion de acuerdos y confirmacion de entrega por ambas partes.
 
-**Encabezado:** marca FindIt, nombre de la sección y estado de conexión.
+Una vez finalizado el proceso, la informacion correspondiente puede archivarse mediante los mecanismos integrados del proyecto.
 
-**Contenido central:** buscador, filtros, tarjetas de objetos, formularios y detalles de publicaciones.
+## Ejecutar localmente
 
-**Navegación inferior:** Inicio, Buscar, Publicar, Guardados y Perfil.
+Requisitos: Node.js, npm y los servicios de backend configurados.
 
-El encabezado y la navegación se mantienen mientras cambia el contenido de las secciones.
+1. Instalar dependencias: `npm ci`
+2. Iniciar entorno de desarrollo: `npm run dev`
+3. Compilar para produccion: `npm run build`
+4. Revisar compilacion local: `npm run preview`
 
+La configuracion de los servicios externos debe realizarse mediante los archivos y variables de entorno correspondientes. No se deben publicar credenciales privadas en el repositorio.
 
-## Pruebas realizadas
+## Publicacion
 
-- Compilación correcta con npm run build.
-- Revisión del código con npm run lint.
-- Funcionamiento de las rutas y formularios.
-- Generación del manifiesto PWA.
-- Registro y activación del Service Worker.
-- Prueba básica de funcionamiento sin conexión.
-- Despliegue de vista previa mediante GitHub Actions.
+Sitio publico de FindIt:
 
-## Ejecutar el proyecto
+https://findit-85180.web.app
 
-1. Instalar las dependencias: `npm install`
-2. Iniciar el servidor local: `npm run dev`
-3. Compilar la aplicación: `npm run build`
-4. Probar la versión compilada: `npm run preview`
+El despliegue de la PWA se realiza mediante Firebase Hosting.
 
 ## Trabajo colaborativo
 
-Los integrantes trabajan mediante ramas independientes en GitHub. Cada cambio se propone utilizando un Pull Request, que activa GitHub Actions para generar una vista previa en Firebase.
+FindIt es un proyecto desarrollado por un equipo de cinco integrantes.
 
-Al integrar los cambios en la rama main, se actualiza automáticamente la versión pública.
+La rama `develop` concentra el trabajo integrado del equipo. Las modificaciones se realizan en ramas independientes y se revisan mediante Pull Requests.
 
-## Enlaces
+La integracion conserva el historial de commits individuales. La rama `main` se mantiene separada para la revision correspondiente.
 
-Repositorio: https://github.com/CarlosResendezHDZ/mi-librero
+## Documentacion
 
-Aplicación pública: https://mi-librero-85180.web.app
+La carpeta `docs/` contiene los documentos de apoyo y planes de prueba relacionados con la aplicacion.
 
-## Próximas mejoras
-
-Se planea integrar una base de datos compartida, autenticación real y mejoras en la sincronización de información entre usuarios.
+Las pruebas pendientes se identifican como tales; no se presentan como resultados ejecutados.
