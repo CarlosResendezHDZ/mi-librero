@@ -3,8 +3,13 @@ import { useState } from 'react';
 import { Link } from 'react-router';
 import { Search } from 'lucide-react';
 import {
+  entrarConGoogle,
+  cerrarSesionFirebase
+} from '../services/firebaseAuth.js';
+import {
   registrarUsuario,
-  iniciarSesion
+  iniciarSesion,
+  cerrarSesion
 } from '../services/pocketbase.js';
 
 export default function Login({ onAuthenticated, user }) {
@@ -27,19 +32,43 @@ export default function Login({ onAuthenticated, user }) {
         ? await registrarUsuario(nombre, correo, password)
         : await iniciarSesion(correo, password);
 
+      await cerrarSesionFirebase();
       onAuthenticated({
         id: usuario.id,
         name: usuario.nombre,
-        email: usuario.email
+        email: usuario.email,
+        authProvider: 'pocketbase'
       });
     } catch (err) {
       console.error('Error de autenticación:', err);
 
       setError(
         registro
-          ? 'No se pudo crear la cuenta. Revisa los datos e intenta nuevamente.'
-          : 'No se pudo iniciar sesión. Comprueba tu correo y contraseña.'
+          ? 'No se pudo crear la cuenta. revisa los datos e intenta nuevamente.'
+          : 'No se pudo iniciar sesión. comprueba tu correo y contraseña.'
       );
+    } finally {
+      setCargando(false);
+    }
+  }
+
+
+  async function accesoFirebase() {
+    setError('');
+    setCargando(true);
+    try {
+      const resultado = await entrarConGoogle();
+      cerrarSesion();
+      onAuthenticated({
+        id: resultado.user.uid,
+        name: resultado.user.displayName || resultado.user.email,
+        email: resultado.user.email || '',
+        authProvider: 'firebase'
+      });
+    } catch (err) {
+      if (err.code !== 'auth/popup-closed-by-user') {
+        setError('No se pudo acceder con Google.');
+      }
     } finally {
       setCargando(false);
     }
@@ -63,7 +92,7 @@ export default function Login({ onAuthenticated, user }) {
           Find<span>It</span>
         </div>
 
-        <h1>Lo perdido puede volver.</h1>
+        <h1>Lo Perdido Puede volver.</h1>
 
         <p>
           Conecta con tu comunidad para recuperar
@@ -140,6 +169,32 @@ export default function Login({ onAuthenticated, user }) {
 
         </form>
 
+        {!registro && (
+          <>
+            <p style={{ textAlign: 'center', margin: '16px 0' }}>
+              O explora como visitante
+            </p>
+            <button
+              type="button"
+              className="secondary full"
+              onClick={accesoFirebase}
+              disabled={cargando}
+            >
+              Explorar con Google (visitante)
+            </button>
+            <p style={{
+              textAlign: 'center',
+              fontSize: 13,
+              color: '#64748b',
+              margin: '12px 0'
+            }}>
+              Google permite explorar FindIt como visitante.
+              Para publicar o solicitar la devolución de objetos,
+              crea una cuenta con correo y contraseña.
+            </p>
+          </>
+        )}
+
         <button
           type="button"
           className="secondary full"
@@ -156,7 +211,7 @@ export default function Login({ onAuthenticated, user }) {
             to="/inicio"
             className="secondary full link-button"
           >
-            Volver al inicio
+            Volver al Inicio
           </Link>
         )}
 

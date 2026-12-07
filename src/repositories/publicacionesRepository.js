@@ -24,7 +24,9 @@ export function aPublicacion(registro) {
     lugar: registro.lugar || '',
     autor: registro.autor || '',
     usuario: registro.usuario || '',
+    finalizada: registro.finalizada === true,
     imagen,
+
   };
 }
 
@@ -33,7 +35,15 @@ export function aPublicacion(registro) {
  */
 
 export async function listarPublicaciones({ signal } = {}) {
-  const url = `${API.base}${API.lista}?page=1&perPage=30&sort=-created`;
+
+  const parametros = new URLSearchParams({
+    page: '1',
+    perPage: '30',
+    sort: '-created',
+    filter: 'finalizada = false'
+  });
+
+  const url = `${API.base}${API.lista}?${parametros.toString()}`;
 
   let respuesta;
 
@@ -51,13 +61,21 @@ export async function listarPublicaciones({ signal } = {}) {
 
     if (guardadas.length > 0) {
       console.info('FindIt: publicaciones recuperadas de IndexedDB');
-      return guardadas;
+
+      return guardadas.filter(
+        (publicacion) => publicacion.finalizada !== true
+      );
+
     }
 
     throw error;
   }
 
-  const publicaciones = (respuesta.items || []).map(aPublicacion);
+
+  const publicaciones = (respuesta.items || [])
+    .map(aPublicacion)
+    .filter((publicacion) => !publicacion.finalizada);
+
 
   // 3. Guardar una copia actualizada en IndexedDB.
   try {
@@ -86,18 +104,40 @@ export async function listarPublicaciones({ signal } = {}) {
 /**
  * Consulta una publicación por su ID.
  */
+
 export async function obtenerPublicacion(id, { signal } = {}) {
   if (!id) return null;
 
   try {
     const url = `${API.base}${API.detalle(id)}`;
-
     const registro = await getJSON(url, { signal });
+    const publicacion = aPublicacion(registro);
 
-    return aPublicacion(registro);
+    // Guardar también la publicación consultada individualmente.
+    try {
+      const db = await dbLocal;
+      await db.put('publicaciones', publicacion);
+    } catch (error) {
+      console.warn('No se pudo guardar el detalle en IndexedDB:', error);
+    }
+
+    return publicacion;
   } catch (error) {
+    if (signal?.aborted || error?.name === 'AbortError') {
+      throw error;
+    }
+
     if (error instanceof ErrorHttp && error.status === 404) {
       return null;
+    }
+
+    // Sin conexión: recuperar el objeto guardado.
+    const db = await dbLocal;
+    const guardada = await db.get('publicaciones', id);
+
+    if (guardada) {
+      console.info('FindIt: detalle recuperado de IndexedDB');
+      return guardada;
     }
 
     throw error;
