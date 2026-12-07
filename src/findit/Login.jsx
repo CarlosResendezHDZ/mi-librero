@@ -66,8 +66,8 @@ export default function Login({ onAuthenticated, user }) {
         <h1>Lo Perdido Puede volver.</h1>
 
         <p>
-          Conecta con tu Comunidad para Recuperar
-          o Devolver Objetos.
+          Conecta con tu comunidad para recuperar
+          o devolver objetos.
         </p>
 
         <div className="login-art">
