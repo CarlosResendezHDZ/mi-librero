@@ -100,3 +100,9 @@ La integracion conserva el historial de commits individuales. La rama `main` se 
 La carpeta `docs/` contiene los documentos de apoyo y planes de prueba relacionados con la aplicacion.
 
 Las pruebas pendientes se identifican como tales; no se presentan como resultados ejecutados.
+
+## Wireframe de FindIt
+
+El siguiente wireframe presenta la estructura visual utilizada como referencia para el desarrollo de la aplicacion.
+
+![Wireframe de FindIt](docs/wireframe-findit.png)
