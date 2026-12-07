@@ -21,7 +21,7 @@ export default class ViewErrorBoundary extends Component {
           <h2>Ocurrió un problema</h2>
 
           <p>
-            No pudimos mostrar esta Pantalla.
+            No pudimos mostrar esta pantalla.
             Intenta cargarla nuevamente.
           </p>
 
