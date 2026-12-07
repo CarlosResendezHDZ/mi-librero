@@ -54,13 +54,13 @@ export default function Perfil({ user, online, onLogout }) {
         {user ? (
           <button type="button" onClick={onLogout}>
             <LogOut />
-            Cerrar sesión
+            Cerrar Sesión
             <span>›</span>
           </button>
         ) : (
           <Link to="/login">
             <UserRound />
-            Iniciar sesión
+            Iniciar Sesión
             <span>›</span>
           </Link>
         )}
