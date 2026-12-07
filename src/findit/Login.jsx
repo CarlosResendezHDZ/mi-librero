@@ -37,8 +37,8 @@ export default function Login({ onAuthenticated, user }) {
 
       setError(
         registro
-          ? 'No se pudo crear la cuenta. Revisa los datos e intenta nuevamente.'
-          : 'No se pudo iniciar sesión. Comprueba tu correo y contraseña.'
+          ? 'No se pudo crear la cuenta. revisa los datos e intenta nuevamente.'
+          : 'No se pudo iniciar sesión. comprueba tu correo y contraseña.'
       );
     } finally {
       setCargando(false);
@@ -66,8 +66,8 @@ export default function Login({ onAuthenticated, user }) {
         <h1>Lo Perdido Puede volver.</h1>
 
         <p>
-          Conecta con tu comunidad para Recuperar
-          o Devolver objetos.
+          Conecta con tu Comunidad para Recuperar
+          o Devolver Objetos.
         </p>
 
         <div className="login-art">

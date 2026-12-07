@@ -612,7 +612,7 @@ function Frame({ title, children, online, back = false }) {
           </div>
         </div>
       </header>
-      {!online && <div className="offline-banner">Sin conexión. Puedes consultar los datos guardados en este navegador.</div>}
+      {!online && <div className="offline-banner">Sin conexión. Puedes consultar los Datos Guardados en este Navegador.</div>}
       <main className="content">
         <ViewErrorBoundary key={loc.pathname}>
           {children}

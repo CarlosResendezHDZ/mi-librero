@@ -18,7 +18,7 @@ export default class ViewErrorBoundary extends Component {
     if (this.state.hasError) {
       return (
         <div className="empty" role="alert">
-          <h2>Ocurrió un Problema</h2>
+          <h2>Ocurrió un problema</h2>
 
           <p>
             No pudimos mostrar esta Pantalla.
