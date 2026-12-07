@@ -63,10 +63,10 @@ export default function Login({ onAuthenticated, user }) {
           Find<span>It</span>
         </div>
 
-        <h1>Lo perdido puede volver.</h1>
+        <h1>Lo Perdido Puede volver.</h1>
 
         <p>
-          Conecta con tu comunidad para recuperar
+          Conecta con tu comunidad para Recuperar
           o devolver objetos.
         </p>
 
@@ -156,7 +156,7 @@ export default function Login({ onAuthenticated, user }) {
             to="/inicio"
             className="secondary full link-button"
           >
-            Volver al inicio
+            Volver al Inicio
           </Link>
         )}
 
