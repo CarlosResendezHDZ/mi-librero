@@ -441,13 +441,13 @@ function App() {
       );
 
       setNotificacion(
-        '¡Publicación eliminada correctamente!'
+        '¡Publicación Eliminada Correctamente!'
       );
     } catch (error) {
       console.error('Error al eliminar:', error);
 
       setNotificacion(
-        'No se pudo eliminar la publicación. Inténtalo nuevamente.'
+        'No se pudo Eliminar la Publicación. Inténtalo Nuevamente.'
       );
     }
   };
@@ -782,7 +782,7 @@ function Frame({ title, children, online, back = false }) {
           </div>
         </div>
       </header>
-      {!online && <div className="offline-banner">Sin conexión. Puedes consultar los datos guardados en este navegador.</div>}
+      {!online && <div className="offline-banner">Sin conexión. Puedes consultar los Datos Guardados en este Navegador.</div>}
       <main className="content">
         <ViewErrorBoundary key={loc.pathname}>
           {children}

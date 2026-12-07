@@ -35,13 +35,13 @@ export default function Perfil({ user, online, onLogout }) {
 
         <Link to="/mis-publicaciones?tab=favoritos">
           <Heart />
-          Mis favoritos
+          Mis Favoritos
           <span>›</span>
         </Link>
 
         <div>
           <WifiOff />
-          Modo sin conexión
+          Modo sin Conexión
           <span>{online ? 'Con conexión' : 'Sin conexión'}</span>
         </div>
 
@@ -54,13 +54,13 @@ export default function Perfil({ user, online, onLogout }) {
         {user ? (
           <button type="button" onClick={onLogout}>
             <LogOut />
-            Cerrar sesión
+            Cerrar Sesión
             <span>›</span>
           </button>
         ) : (
           <Link to="/login">
             <UserRound />
-            Iniciar sesión
+            Iniciar Sesión
             <span>›</span>
           </Link>
         )}
